@@ -1,0 +1,26 @@
+[package]
+name = "portrait_hoi4_studio"
+version = "1.0.0"
+edition = "2021"
+description = "Portrait HOI4 Studio — Fast Hearts of Iron IV Portrait Creator + MCP Server written in Rust"
+
+[[bin]]
+name = "Portrait_HOI4_Studio"
+path = "src/main.rs"
+
+[[bin]]
+name = "portrait-hoi4-mcp"
+path = "src/bin/portrait_hoi4_mcp.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp", "gif", "tga"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
